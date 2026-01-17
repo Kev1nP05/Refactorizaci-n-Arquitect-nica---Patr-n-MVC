@@ -1,0 +1,55 @@
+@startuml
+class View.MainFrame {
+- JTextField nameField
+- JTextField grade1Field
+- JTextField grade2Field
+- JTextField grade3Field
+- JLabel resultLabel
+- JButton calculateButton
+- JButton clearButton
++ JButton getCalculateButton()
++ JButton getClearButton()
++ String getStudentName()
++ String getGrade1Text()
++ String getGrade2Text()
++ String getGrade3Text()
++ void setResult(String,boolean)
++ void clearFields()
++ void showErrorMessage(String,String)
++ void showWarningMessage(String,String)
+}
+
+
+class Model.GradeManager {
++ double calculateAverage(double,double,double)
++ String determineStatus(double)
++ boolean isValidGrade(double)
++ boolean isValidName(String)
+}
+
+interface Model.ICalculable {
+~ double calculateAverage(double,double,double)
+~ String determineStatus(double)
+~ boolean isValidGrade(double)
+}
+
+class Controller.GradeController {
+- ICalculable model
+- MainFrame view
++ void actionPerformed(ActionEvent)
+- void handleCalculate()
+- double parseAndValidateGrade(String,String)
+- void handleClear()
+}
+
+
+class Main {
++ {static} void main(String[])
+}
+
+
+
+View.JFrame <|-- View.MainFrame
+Model.ICalculable <|.. Model.GradeManager
+java.awt.event.ActionListener <|.. Controller.GradeController
+@enduml
